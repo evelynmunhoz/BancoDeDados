@@ -1,0 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #09090b;
+  color: #ffffff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cabeçalho com imagem de festa e título vibrante */
+header {
+  background: 
+    linear-gradient(180deg, rgba(9, 9, 11, 0.55) 0%, rgba(9, 9, 11, 0.95) 100%),
+    url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  text-align: center;
+  padding: 65px 15px;
+  border-bottom: 1px solid #3f3f46;
+}
+
+header h1 {
+  font-size: 68px;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: 10px;
+  background: linear-gradient(90deg, #a855f7, #ec4899, #f97316, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(236, 72, 153, 0.65));
+}
+
+header p {
+  font-size: 18px;
+  color: #f4f4f5;
+  margin: 10px 0 0 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+main {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background-color: #141419;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.destaque {
+  border-color: #ec4899;
+}
+
+.info-camarote {
+  background-color: #1f1a10;
+  border-left: 3px solid #f59e0b;
+  color: #fde68a;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+button {
+  background: linear-gradient(90deg, #9333ea, #ec4899);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px 5px 0 0;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.btn-vip {
+  background: #f59e0b;
+  color: #09090b;
+}
+
+.btn-limpar {
+  background: #3f3f46;
+}
+
+.carrinho {
+  border-color: #a855f7;
+}
+
+.total {
+  font-size: 20px;
+  font-weight: bold;
+  color: #22d3ee;
+}
+
+.pagamento-box {
+  margin: 15px 0;
+}
+
+.pagamento-box label,
+.aba-cartao label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #d4d4d8;
+}
+
+select,
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #27272a;
+  background-color: #1f1f26;
+  color: #ffffff;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.aba-cartao {
+  background-color: #18181f;
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.aba-cartao h4 {
+  margin: 0 0 12px 0;
+  color: #c084fc;
+}
+
+.linha-cartao {
+  display: flex;
+  gap: 10px;
+}
+
+.caixa-pix {
+  background-color: #0f1f1c;
+  border: 1px solid #10b981;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.caixa-pix p {
+  margin: 0 0 8px 0;
+  color: #6ee7b7;
+}
+
+.pix-linha {
+  display: flex;
+  gap: 8px;
+}
+
+.pix-linha input {
+  margin-bottom: 0;
+  font-family: monospace;
+  color: #a7f3d0;
+}
+
+.pix-linha button {
+  margin: 0;
+  background: #10b981;
+  color: #09090b;
+}
+
+.mensagem-status {
+  margin-top: 14px;
+  font-weight: bold;
+}
+
+.oculto {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #71717a;
+  border-top: 1px solid #27272a;
+}

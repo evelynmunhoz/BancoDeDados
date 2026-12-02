@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VYBE - Festas Noturnas Paulistas</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-pink-500 selection:text-white">
+
+  <!-- FICHA DE CADASTRO / VERIFICAÇÃO DE IDADE -->
+  <div id="modal-acesso" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 z-50 transition-opacity duration-300">
+    <div class="bg-slate-900 border border-pink-500/40 rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl shadow-pink-500/10 text-center">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-pink-600 to-purple-600 text-2xl mb-4 shadow-lg shadow-pink-500/30">
+        🎟️
+      </div>
+      <h2 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
+        Bem-vindo à VYBE
+      </h2>
+      <p class="text-slate-400 text-sm mt-2 mb-6">
+        Evento exclusivo para maiores de 18 anos. Preencha sua ficha abaixo para liberar o acesso:
+      </p>
+
+      <form id="form-acesso" onsubmit="validarAcesso(event)" class="text-left space-y-4">
+        <div>
+          <label for="nome-usuario" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Nome Completo
+          </label>
+          <input 
+            type="text" 
+            id="nome-usuario" 
+            placeholder="Ex: Lucas Oliveira" 
+            minlength="3" 
+            required
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition"
+          >
+        </div>
+
+        <div>
+          <label for="data-nascimento" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Data de Nascimento
+          </label>
+          <input 
+            type="date" 
+            id="data-nascimento" 
+            required
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition [color-scheme:dark]"
+          >
+        </div>
+
+        <!-- Aviso de idade insuficiente -->
+        <div id="erro-idade" class="hidden bg-red-500/15 border border-red-500/40 text-red-400 text-sm font-medium p-3 rounded-xl text-center">
+          ⛔ Acesso negado: permitido apenas para maiores de 17 anos (18+).
+        </div>
+
+        <button 
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-base shadow-lg shadow-pink-600/25 transition transform active:scale-[0.99] cursor-pointer mt-2"
+        >
+          Entrar no Site
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header class="bg-gradient-to-b from-purple-950/60 to-slate-950 border-b border-slate-800/80 py-8 px-4 text-center">
+    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-widest bg-gradient-to-r from-pink-500 via-fuchsia-400 to-purple-500 bg-clip-text text-transparent">
+      VYBE
+    </h1>
+    <p class="text-slate-400 text-sm sm:text-base mt-1 tracking-wide">Festas noturnas paulistas</p>
+    
+    <!-- Badge do Usuário Liberado -->
+    <div id="saudacao-usuario" class="hidden mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-500/40 text-pink-300 text-xs sm:text-sm font-semibold">
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL (Inicialmente bloqueado com blur) -->
+  <main id="conteudo-site" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 blur-md pointer-events-none select-none transition-all duration-500">
+    
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+        <span class="w-2 h-6 rounded-full bg-pink-500 inline-block"></span>
+        Próximas Festas
+      </h2>
+      <span class="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full">
+        Lotes dinâmicos ativos
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      
+      <!-- COLUNA DAS FESTAS (2/3 no desktop) -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- Festa 1 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl hover:border-slate-700 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-xl font-bold text-white">Baile SP</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              São Paulo • Sexta às 23h
+            </span>
+          </div>
+          
+          <p class="text-sm text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 my-4">
+            👑 <strong>Camarote (Private):</strong> Bebidas inclusas, área privada perto do palco e visão privilegiada dos artistas.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <button 
+              type="button" 
+              id="btn-baile-pista" 
+              onclick="adicionar('Baile SP - Pista', 40, 'btn-baile-pista')"
+              class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition cursor-pointer"
+            ></button>
+            <button 
+              type="button" 
+              id="btn-baile-vip" 
+              onclick="adicionar('Baile SP - Camarote Private', 120, 'btn-baile-vip')"
+              class="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-sm shadow-md shadow-amber-500/20 transition cursor-pointer"
+            ></button>
+          </div>
+        </div>
+
+        <!-- Festa 2 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl hover:border-slate-700 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-xl font-bold text-white">Campinas Eletrônica</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              Campinas • Sábado às 22h
+            </span>
+          </div>
+
+          <p class="text-sm text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 my-4">
+            👑 <strong>Camarote (Private):</strong> Bebidas inclusas, área privada perto do palco e visão privilegiada dos artistas.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <button 
+              type="button" 
+              id="btn-campinas-pista" 
+              onclick="adicionar('Campinas Eletrônica - Pista', 50, 'btn-campinas-pista')"
+              class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition cursor-pointer"
+            ></button>
+            <button 
+              type="button" 
+              id="btn-campinas-vip" 
+              onclick="adicionar('Campinas Eletrônica - Camarote Private', 150, 'btn-campinas-vip')"
+              class="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-sm shadow-md shadow-amber-500/20 transition cursor-pointer"
+            ></button>
+          </div>
+        </div>
+
+        <!-- Festa 3 (Destaque) -->
+        <div class="bg-gradient-to-br from-slate-900 via-purple-950/30 to-slate-900 border-2 border-pink-500/50 rounded-2xl p-6 shadow-2xl shadow-pink-500/10 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-2xl font-extrabold text-white flex items-center gap-2">
+              Vybe Night
+              <span class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-600 text-white font-bold">
+                Destaque
+              </span>
+            </h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">
+              Gran Aster Eventos — Americana
+            </span>
+          </div>
+
+          <p class="text-slate-300 text-sm mt-2">
+            5 dias de festas com eletrônica, funk, pagode, sertanejo e trap.
+          </p>
+          <p class="text-slate-400 text-xs mt-1">
+            Quinta 20h (eletrônica) • Sexta 22h às 5h (funk e trap) • Sábado 19h (sertanejo) • Domingo 18h (pagode)
+          </p>
+
+          <p class="text-sm text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 my-4">
+            👑 <strong>Camarote (Private):</strong> Bebidas inclusas, área privada perto do palco e visão privilegiada dos artistas.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <button 
+              type="button" 
+              id="btn-vybe-pista1" 
+              onclick="adicionar('Vybe Night - Pista 1 Dia', 60, 'btn-vybe-pista1')"
+              class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition cursor-pointer"
+            ></button>
+            <button 
+              type="button" 
+              id="btn-vybe-pista5" 
+              onclick="adicionar('Vybe Night - Pista 5 Dias', 250, 'btn-vybe-pista5')"
+              class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition cursor-pointer"
+            ></button>
+            <button 
+              type="button" 
+              id="btn-vybe-vip1" 
+              onclick="adicionar('Vybe Night - Camarote 1 Dia', 180, 'btn-vybe-vip1')"
+              class="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-sm shadow-md shadow-amber-500/20 transition cursor-pointer"
+            ></button>
+            <button 
+              type="button" 
+              id="btn-vybe-vip5" 
+              onclick="adicionar('Vybe Night - Camarote 5 Dias', 450, 'btn-vybe-vip5')"
+              class="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-sm shadow-md shadow-amber-500/20 transition cursor-pointer"
+            ></button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COLUNA DO CARRINHO E PAGAMENTO (1/3 no desktop) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl sticky top-6">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+          🛒 Seu Carrinho
+        </h2>
+
+        <ul id="lista-carrinho" class="divide-y divide-slate-800 text-sm mb-4 max-h-60 overflow-y-auto">
+          <li class="text-slate-500 py-3 text-center">Nenhum ingresso selecionado.</li>
+        </ul>
+
+        <div class="flex items-center justify-between border-t border-slate-800 pt-4 mb-5">
+          <span class="text-slate-400 font-medium">Total a pagar:</span>
+          <span class="text-2xl font-extrabold text-pink-400">R$ <span id="total">0</span>,00</span>
+        </div>
+
+        <!-- Forma de Pagamento -->
+        <div class="mb-4">
+          <label for="forma-pagamento" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Forma de Pagamento
+          </label>
+          <select 
+            id="forma-pagamento" 
+            onchange="alternarPagamento()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-pink-500"
+          >
+            <option value="Pix">Pix (Aprovação imediata)</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+          </select>
+        </div>
+
+        <!-- Aba de Cadastro de Cartão -->
+        <div id="aba-cartao" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-4 mb-4 space-y-3">
+          <h4 id="titulo-cartao" class="text-sm font-bold text-slate-200">💳 Cadastro do Cartão</h4>
+          <input 
+            type="text" 
+            id="nome-cartao" 
+            placeholder="Nome impresso no cartão"
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-pink-500"
+          >
+          <input 
+            type="text" 
+            id="numero-cartao" 
+            placeholder="Número do cartão (16 dígitos)" 
+            maxlength="19" 
+            oninput="mascaraCartao(this)"
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-pink-500"
+          >
+          <div class="grid grid-cols-2 gap-2">
+            <input 
+              type="text" 
+              id="validade-cartao" 
+              placeholder="MM/AA" 
+              maxlength="5" 
+              oninput="mascaraValidade(this)"
+              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-pink-500"
+            >
+            <input 
+              type="text" 
+              id="cvv-cartao" 
+              placeholder="CVV" 
+              maxlength="4"
+              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-pink-500"
+            >
+          </div>
+          <div id="box-parcelas" class="hidden pt-1">
+            <label for="parcelas" class="block text-xs text-slate-400 mb-1">Parcelamento:</label>
+            <select 
+              id="parcelas"
+              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-pink-500"
+            >
+              <option value="1x sem juros">1x sem juros</option>
+              <option value="2x sem juros">2x sem juros</option>
+              <option value="3x sem juros">3x sem juros</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button 
+            type="button" 
+            onclick="limpar()"
+            class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition cursor-pointer"
+          >
+            Limpar
+          </button>
+          <button 
+            type="button" 
+            onclick="finalizar()"
+            class="py-3 px-4 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-pink-600/20 transition cursor-pointer"
+          >
+            Finalizar Compra
+          </button>
+        </div>
+
+        <!-- Mensagem de Status -->
+        <div id="mensagem-status" class="mt-4 text-sm font-medium text-center"></div>
+
+        <!-- Caixa de Pix Aleatório -->
+        <div id="caixa-pix" class="hidden mt-4 bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-3.5">
+          <p class="text-xs font-semibold text-emerald-300 mb-2">Chave Pix Aleatória (Copia e Cola):</p>
+          <div class="flex gap-2">
+            <input 
+              type="text" 
+              id="codigo-pix" 
+              readonly
+              class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-300 font-mono focus:outline-none"
+            >
+            <button 
+              type="button" 
+              id="btn-copiar-pix"
+              onclick="copiarPix()"
+              class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shrink-0 cursor-pointer"
+            >
+              Copiar
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-900 py-6 text-center text-slate-500 text-xs mt-12">
+    <p>VYBE Festas SP - 2026 • Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. CONFIGURAÇÃO INICIAL E ESTOQUE ALEATÓRIO
+    // ==========================================
+    function gerarEstoqueAleatorio(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Cada ingresso recebe uma quantidade aleatória ao carregar a página
+    const estoqueIngressos = {
+      'btn-baile-pista': {
+        label: 'Pista: R$ 40,00',
+        disponivel: gerarEstoqueAleatorio(3, 12)
+      },
+      'btn-baile-vip': {
+        label: 'Camarote: R$ 120,00',
+        disponivel: gerarEstoqueAleatorio(1, 5)
+      },
+      'btn-campinas-pista': {
+        label: 'Pista: R$ 50,00',
+        disponivel: gerarEstoqueAleatorio(4, 15)
+      },
+      'btn-campinas-vip': {
+        label: 'Camarote: R$ 150,00',
+        disponivel: gerarEstoqueAleatorio(1, 4)
+      },
+      'btn-vybe-pista1': {
+        label: 'Pista 1 Dia: R$ 60,00',
+        disponivel: gerarEstoqueAleatorio(5, 15)
+      },
+      'btn-vybe-pista5': {
+        label: 'Pista 5 Dias: R$ 250,00',
+        disponivel: gerarEstoqueAleatorio(2, 8)
+      },
+      'btn-vybe-vip1': {
+        label: 'Camarote 1 Dia: R$ 180,00',
+        disponivel: gerarEstoqueAleatorio(2, 6)
+      },
+      'btn-vybe-vip5': {
+        label: 'Camarote 5 Dias: R$ 450,00',
+        disponivel: gerarEstoqueAleatorio(1, 3)
+      }
+    };
+
+    let carrinho = [];
+    let total = 0;
+
+    // Inicializa os botões e bloqueia datas futuras no input de nascimento
+    window.addEventListener('DOMContentLoaded', () => {
+      const hojeISO = new Date().toISOString().split('T')[0];
+      document.getElementById('data-nascimento').setAttribute('max', hojeISO);
+      atualizarTodosBotoes();
+    });
+
+    function atualizarBotaoEstoque(btnId) {
+      const item = estoqueIngressos[btnId];
+      const botao = document.getElementById(btnId);
+      if (!item || !botao) return;
+
+      if (item.disponivel <= 0) {
+        botao.textContent = 'Ingressos esgotados';
+        botao.disabled = true;
+        botao.className = 'py-3 px-4 rounded-xl bg-slate-800/60 border border-slate-700/60 text-slate-500 font-semibold text-sm cursor-not-allowed opacity-70';
+      } else {
+        const aviso = item.disponivel <= 2 ? `🔥 Últimas ${item.disponivel}!` : `${item.disponivel} rest.`;
+        botao.textContent = `${item.label} (${aviso})`;
+        botao.disabled = false;
+
+        // Restaura a aparência original (VIP ou Pista)
+        if (btnId.includes('vip')) {
+          botao.className = 'py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-bold text-sm shadow-md shadow-amber-500/20 transition cursor-pointer';
+        } else {
+          botao.className = 'py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition cursor-pointer';
+        }
+      }
+    }
+
+    function atualizarTodosBotoes() {
+      Object.keys(estoqueIngressos).forEach((btnId) => {
+        atualizarBotaoEstoque(btnId);
+      });
+    }
+
+    // ==========================================
+    // 2. VALIDAÇÃO DE IDADE (MAIORES DE 17 ANOS)
+    // ==========================================
+    function validarAcesso(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById('nome-usuario').value.trim();
+      const dataNascValor = document.getElementById('data-nascimento').value;
+      const msgErro = document.getElementById('erro-idade');
+
+      if (!nome || !dataNascValor) return;
+
+      const hoje = new Date();
+      const nascimento = new Date(dataNascValor + 'T00:00:00');
+
+      let idade = hoje.getFullYear() - nascimento.getFullYear();
+      const mes = hoje.getMonth() - nascimento.getMonth();
+
+      if (mes < 0 || (mes === 0 && hoje.getDate() < nascimento.getDate())) {
+        idade--;
+      }
+
+      // Permitido apenas para maiores de 17 anos (18 anos ou mais)
+      if (idade > 17) {
+        document.getElementById('modal-acesso').classList.add('hidden');
+        const conteudo = document.getElementById('conteudo-site');
+        conteudo.classList.remove('blur-md', 'pointer-events-none', 'select-none');
+
+        const saudacao = document.getElementById('saudacao-usuario');
+        saudacao.textContent = `👤 ${nome} • ${idade} anos (Acesso Liberado)`;
+        saudacao.classList.remove('hidden');
+      } else {
+        msgErro.classList.remove('hidden');
+      }
+    }
+
+    // ==========================================
+    // 3. CARRINHO E CONTROLE DE ESTOQUE
+    // ==========================================
+    function adicionar(nome, preco, btnId) {
+      const itemEstoque = estoqueIngressos[btnId];
+
+      if (!itemEstoque || itemEstoque.disponivel <= 0) {
+        return;
+      }
+
+      // Desconta 1 do estoque disponível
+      itemEstoque.disponivel--;
+      atualizarBotaoEstoque(btnId);
+
+      carrinho.push({ nome, preco, btnId });
+      total += preco;
+      atualizarCarrinho();
+    }
+
+    function removerItem(index) {
+      const itemRemovido = carrinho[index];
+      if (!itemRemovido) return;
+
+      // Devolve o ingresso ao estoque
+      estoqueIngressos[itemRemovido.btnId].disponivel++;
+      atualizarBotaoEstoque(itemRemovido.btnId);
+
+      total -= itemRemovido.preco;
+      carrinho.splice(index, 1);
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById('lista-carrinho');
+      const spanTotal = document.getElementById('total');
+      lista.innerHTML = '';
+
+      if (carrinho.length === 0) {
+        lista.innerHTML = '<li class="text-slate-500 py-3 text-center">Nenhum ingresso selecionado.</li>';
+      } else {
+        carrinho.forEach((item, index) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between py-2.5 gap-2';
+          li.innerHTML = `
+            <span class="text-slate-200">${item.nome} <strong class="text-pink-400">R$ ${item.preco},00</strong></span>
+            <button type="button" onclick="removerItem(${index})" title="Remover ingresso" class="w-6 h-6 rounded-md bg-red-500/20 hover:bg-red-500 text-red-400 hover:text-white text-xs font-bold transition flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+          `;
+          lista.appendChild(li);
+        });
+      }
+
+      spanTotal.textContent = total;
+    }
+
+    function limpar() {
+      // Devolve todos os ingressos do carrinho ao estoque
+      carrinho.forEach((item) => {
+        estoqueIngressos[item.btnId].disponivel++;
+      });
+      atualizarTodosBotoes();
+
+      carrinho = [];
+      total = 0;
+      atualizarCarrinho();
+      document.getElementById('mensagem-status').textContent = '';
+      document.getElementById('caixa-pix').classList.add('hidden');
+    }
+
+    // ==========================================
+    // 4. PAGAMENTO E FINALIZAÇÃO
+    // ==========================================
+    function alternarPagamento() {
+      const forma = document.getElementById('forma-pagamento').value;
+      const abaCartao = document.getElementById('aba-cartao');
+      const boxParcelas = document.getElementById('box-parcelas');
+
+      if (forma === 'Cartão de Crédito' || forma === 'Cartão de Débito') {
+        abaCartao.classList.remove('hidden');
+        boxParcelas.classList.toggle('hidden', forma !== 'Cartão de Crédito');
+      } else {
+        abaCartao.classList.add('hidden');
+      }
+    }
+
+    function mascaraCartao(input) {
+      let v = input.value.replace(/\D/g, '');
+      v = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+      input.value = v;
+    }
+
+    function mascaraValidade(input) {
+      let v = input.value.replace(/\D/g, '');
+      if (v.length >= 3) {
+        v = v.slice(0, 2) + '/' + v.slice(2, 4);
+      }
+      input.value = v;
+    }
+
+    function finalizar() {
+      const status = document.getElementById('mensagem-status');
+      const caixaPix = document.getElementById('caixa-pix');
+
+      if (carrinho.length === 0) {
+        status.className = 'mt-4 text-sm font-medium text-center text-amber-400';
+        status.textContent = '⚠️ Seu carrinho está vazio!';
+        return;
+      }
+
+      const forma = document.getElementById('forma-pagamento').value;
+      const nomeCliente = document.getElementById('nome-usuario').value.trim();
+
+      if (forma === 'Cartão de Crédito' || forma === 'Cartão de Débito') {
+        const nomeCartao = document.getElementById('nome-cartao').value.trim();
+        const numCartao = document.getElementById('numero-cartao').value.trim();
+        const validade = document.getElementById('validade-cartao').value.trim();
+        const cvv = document.getElementById('cvv-cartao').value.trim();
+
+        if (!nomeCartao || numCartao.length < 19 || validade.length < 5 || cvv.length < 3) {
+          status.className = 'mt-4 text-sm font-medium text-center text-red-400';
+          status.textContent = '⚠️ Preencha corretamente todos os dados do cartão.';
+          return;
+        }
+      }
+
+      if (forma === 'Pix') {
+        const idAleatorio = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        const chaveAleatoria = '00020126580014BR.GOV.BCB.PIX0136' + idAleatorio;
+        document.getElementById('codigo-pix').value = chaveAleatoria;
+        caixaPix.classList.remove('hidden');
+        status.className = 'mt-4 text-sm font-medium text-center text-emerald-400';
+        status.textContent = `✅ Pedido reservado para ${nomeCliente}! Copie o código Pix abaixo para pagar.`;
+      } else {
+        caixaPix.classList.add('hidden');
+        const parcelas = forma === 'Cartão de Crédito' ? ` (${document.getElementById('parcelas').value})` : '';
+        status.className = 'mt-4 text-sm font-medium text-center text-emerald-400';
+        status.textContent = `✅ Compra aprovada no ${forma}${parcelas} para ${nomeCliente}!`;
+      }
+
+      // Limpa o carrinho sem devolver os ingressos ao estoque (venda concluída)
+      carrinho = [];
+      total = 0;
+      atualizarCarrinho();
+    }
+
+    function copiarPix() {
+      const inputPix = document.getElementById('codigo-pix');
+      const btnCopiar = document.getElementById('btn-copiar-pix');
+      inputPix.select();
+      inputPix.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+
+      const textoOriginal = btnCopiar.textContent;
+      btnCopiar.textContent = 'Copiado!';
+      btnCopiar.classList.replace('bg-emerald-600', 'bg-pink-600');
+      setTimeout(() => {
+        btnCopiar.textContent = textoOriginal;
+        btnCopiar.classList.replace('bg-pink-600', 'bg-emerald-600');
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
